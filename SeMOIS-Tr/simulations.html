@@ -1,112 +1,272 @@
 <!DOCTYPE html>
 <html lang="tr">
   <head>
-    <meta charset="utf-8"/>
-    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>SAMOSA • Isı ve Sıcaklık</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer"/>
-    <link rel="stylesheet" href="css/style.css"/>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
-    
-<div class="navbar">
-  <div class="row">
-    <div class="navbar-logo">SAMOSA</div>
-    <div class="navbar-nav"><a href="index.html">Ana Sayfa</a><a href="concepts.html">Kavramlar</a><a href="simulations.html">Simülasyonlar</a><a href="activities.html">Etkinlikler</a><a href="worksheet.html">Çalışma Kâğıdı</a><a href="quiz.html">Kısa Sınav</a><a href="references.html">Kaynakça</a><a href="about.html">Hakkında</a></div>
-    <div class="flex">
-      <select class="lang" aria-label="Language"><option value="SAMOSA-Ind" >Indonesia</option><option value="SAMOSA-Eng" >English</option><option value="SAMOSA-Tr" selected>Türkçe</option></select>
-      <i id="menu" class="fa-solid fa-bars" style="font-size:22px;margin-left:10px"></i>
+    <div class="navbar">
+      <div class="row">
+        <div class="navbar-logo">SAMOSA</div>
+        <div class="navbar-nav">
+          <a href="index.html">Ana Sayfa</a><a href="concepts.html">Kavramlar</a
+          ><a href="simulations.html">Simülasyonlar</a
+          ><a href="activities.html">Etkinlikler</a
+          ><a href="worksheet.html">Çalışma Kâğıdı</a
+          ><a href="quiz.html">Kısa Sınav</a
+          ><a href="references.html">Kaynakça</a
+          ><a href="about.html">Hakkında</a>
+        </div>
+        <div class="flex">
+          <select class="lang" aria-label="Language">
+            <option value="SeMOIS-Ind">Endonezce</option>
+            <option value="SeMOIS-Eng">İngilizce</option>
+            <option value="SeMOIS-Tr" selected>Türkçe</option>
+          </select>
+          <i
+            id="menu"
+            class="fa-solid fa-bars"
+            style="font-size: 22px; margin-left: 10px"
+          ></i>
+        </div>
+      </div>
     </div>
-  </div>
-</div>
 
     <main class="container">
-      
-<h1>Simulasi</h1>
-<div class="card">
-  <h2>Kalkulator Kalor Jenis</h2>
-  <label>m (kg) <input id="c_m" type="number" step="0.01" value="0.2"></label>
-  <label>c (J/kg·°C) <input id="c_c" type="number" step="1" value="4186"></label>
-  <label>T₁ (°C) <input id="c_t1" type="number" step="0.1" value="25"></label>
-  <label>T₂ (°C) <input id="c_t2" type="number" step="0.1" value="80"></label>
-  <p><b>Q: <span id="c_out"></span></b></p>
-</div>
-<div class="card">
-  <h2>Pemuaian Linear</h2>
-  <label>L₀ (m) <input id="e_L0" type="number" step="0.01" value="1.00"></label>
-  <label>α (1/°C) <input id="e_alpha" type="number" step="1e-6" value="0.000012"></label>
-  <label>T₀ (°C) <input id="e_t0" type="number" step="0.1" value="20"></label>
-  <label>T (°C) <input id="e_t" type="number" step="0.1" value="100"></label>
-  <div id="e_bar" style="--w:240px;background:#0e1530;border:1px solid #223055;border-radius:12px;height:22px;position:relative">
-    <div style="position:absolute;left:0;top:0;bottom:0;width:var(--w);background:linear-gradient(90deg,#00bcd4,#7c4dff)"></div>
-    <span class="val" style="position:absolute;left:8px;top:2px;font-family:ui-monospace">1.0000 m</span>
-  </div>
-  <p id="e_out" class="small"></p>
-</div>
-<div class="card">
-  <h2>Kurva Pemanasan Air</h2>
-  <label>Massa (kg) <input id="h_m" type="number" step="0.1" value="0.2"></label>
-  <label>Daya (W) <input id="h_q" type="number" step="10" value="300"></label>
-  <canvas id="h_canvas" class="sim"></canvas>
-  <p id="h_out" class="small"></p>
-</div>
-<div class="card">
-  <h2>Konduksi Komposit</h2>
-  <label>k₁ (W/m·K) <input id="k_k1" type="number" step="1" value="205"></label>
-  <label>k₂ (W/m·K) <input id="k_k2" type="number" step="1" value="50"></label>
-  <label>T panas (°C) <input id="k_hot" type="number" step="1" value="100"></label>
-  <label>T dingin (°C) <input id="k_cold" type="number" step="1" value="20"></label>
-  <label>Fraksi L₁ <input id="k_frac" type="number" step="0.05" value="0.5"></label>
-  <canvas id="k_canvas" class="sim"></canvas>
-  <p id="k_out" class="small"></p>
-</div>
+      <h1>Simulasi</h1>
+      <div class="card">
+        <h2>Kalkulator Kalor Jenis</h2>
+        <label
+          >m (kg) <input id="c_m" type="number" step="0.01" value="0.2"
+        /></label>
+        <label
+          >c (J/kg·°C) <input id="c_c" type="number" step="1" value="4186"
+        /></label>
+        <label
+          >T₁ (°C) <input id="c_t1" type="number" step="0.1" value="25"
+        /></label>
+        <label
+          >T₂ (°C) <input id="c_t2" type="number" step="0.1" value="80"
+        /></label>
+        <p>
+          <b>Q: <span id="c_out"></span></b>
+        </p>
+      </div>
+      <div class="card">
+        <h2>Pemuaian Linear</h2>
+        <label
+          >L₀ (m) <input id="e_L0" type="number" step="0.01" value="1.00"
+        /></label>
+        <label
+          >α (1/°C)
+          <input id="e_alpha" type="number" step="1e-6" value="0.000012"
+        /></label>
+        <label
+          >T₀ (°C) <input id="e_t0" type="number" step="0.1" value="20"
+        /></label>
+        <label
+          >T (°C) <input id="e_t" type="number" step="0.1" value="100"
+        /></label>
+        <div
+          id="e_bar"
+          style="
+            --w: 240px;
+            background: #0e1530;
+            border: 1px solid #223055;
+            border-radius: 12px;
+            height: 22px;
+            position: relative;
+          "
+        >
+          <div
+            style="
+              position: absolute;
+              left: 0;
+              top: 0;
+              bottom: 0;
+              width: var(--w);
+              background: linear-gradient(90deg, #00bcd4, #7c4dff);
+            "
+          ></div>
+          <span
+            class="val"
+            style="
+              position: absolute;
+              left: 8px;
+              top: 2px;
+              font-family: ui-monospace;
+            "
+            >1.0000 m</span
+          >
+        </div>
+        <p id="e_out" class="small"></p>
+      </div>
+      <div class="card">
+        <h2>Kurva Pemanasan Air</h2>
+        <label
+          >Massa (kg) <input id="h_m" type="number" step="0.1" value="0.2"
+        /></label>
+        <label
+          >Daya (W) <input id="h_q" type="number" step="10" value="300"
+        /></label>
+        <canvas id="h_canvas" class="sim"></canvas>
+        <p id="h_out" class="small"></p>
+      </div>
+      <div class="card">
+        <h2>Konduksi Komposit</h2>
+        <label
+          >k₁ (W/m·K) <input id="k_k1" type="number" step="1" value="205"
+        /></label>
+        <label
+          >k₂ (W/m·K) <input id="k_k2" type="number" step="1" value="50"
+        /></label>
+        <label
+          >T panas (°C) <input id="k_hot" type="number" step="1" value="100"
+        /></label>
+        <label
+          >T dingin (°C) <input id="k_cold" type="number" step="1" value="20"
+        /></label>
+        <label
+          >Fraksi L₁ <input id="k_frac" type="number" step="0.05" value="0.5"
+        /></label>
+        <canvas id="k_canvas" class="sim"></canvas>
+        <p id="k_out" class="small"></p>
+      </div>
 
-<div class="card">
-  <h2>Bileşik İletim (4 malzeme)</h2>
-  <div class="controls" style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px">
-    <label>k (W/m·K) k₁ <input id="k4_k1" type="number" step="1" value="205"></label>
-    <label>Uzunluk payı (Σ=1) f₁ <input id="k4_f1" type="number" step="0.05" value="0.25"></label>
-    <label>k (W/m·K) k₂ <input id="k4_k2" type="number" step="1" value="150"></label>
-    <label>Uzunluk payı (Σ=1) f₂ <input id="k4_f2" type="number" step="0.05" value="0.25"></label>
-    <label>k (W/m·K) k₃ <input id="k4_k3" type="number" step="1" value="50"></label>
-    <label>Uzunluk payı (Σ=1) f₃ <input id="k4_f3" type="number" step="0.05" value="0.25"></label>
-    <label>k (W/m·K) k₄ <input id="k4_k4" type="number" step="1" value="20"></label>
-    <label>Uzunluk payı (Σ=1) f₄ <input id="k4_f4" type="number" step="0.05" value="0.25"></label>
-    <label>Sıcak T (°C) <input id="k4_hot" type="number" step="1" value="100"></label>
-    <label>Soğuk T (°C) <input id="k4_cold" type="number" step="1" value="20"></label>
-  </div>
-  <canvas id="k4_canvas" class="sim"></canvas>
-  <p class="small">Fractions auto-normalized to sum 1. Interface temperatures shown at the bottom.</p>
-</div>
+      <div class="card">
+        <h2>Bileşik İletim (4 malzeme)</h2>
+        <div
+          class="controls"
+          style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px"
+        >
+          <label
+            >k (W/m·K) k₁ <input id="k4_k1" type="number" step="1" value="205"
+          /></label>
+          <label
+            >Uzunluk payı (Σ=1) f₁
+            <input id="k4_f1" type="number" step="0.05" value="0.25"
+          /></label>
+          <label
+            >k (W/m·K) k₂ <input id="k4_k2" type="number" step="1" value="150"
+          /></label>
+          <label
+            >Uzunluk payı (Σ=1) f₂
+            <input id="k4_f2" type="number" step="0.05" value="0.25"
+          /></label>
+          <label
+            >k (W/m·K) k₃ <input id="k4_k3" type="number" step="1" value="50"
+          /></label>
+          <label
+            >Uzunluk payı (Σ=1) f₃
+            <input id="k4_f3" type="number" step="0.05" value="0.25"
+          /></label>
+          <label
+            >k (W/m·K) k₄ <input id="k4_k4" type="number" step="1" value="20"
+          /></label>
+          <label
+            >Uzunluk payı (Σ=1) f₄
+            <input id="k4_f4" type="number" step="0.05" value="0.25"
+          /></label>
+          <label
+            >Sıcak T (°C) <input id="k4_hot" type="number" step="1" value="100"
+          /></label>
+          <label
+            >Soğuk T (°C) <input id="k4_cold" type="number" step="1" value="20"
+          /></label>
+        </div>
+        <canvas id="k4_canvas" class="sim"></canvas>
+        <p class="small">
+          Fractions auto-normalized to sum 1. Interface temperatures shown at
+          the bottom.
+        </p>
+      </div>
 
+      <section class="card" id="arvr-slot">
+        <h2>Artırılmış / Sanal Gerçeklik (Unity WebGL)</h2>
 
-<div class="card" id="arvr-slot">
-  <h2>Augmented / Virtual Reality (Unity WebGL)</h2>
+        <div class="game-container">
+          <iframe
+            src="https://itch.io/embed-upload/15043267?color=333333"
+            title="VARIASI — Unity WebGL"
+            loading="lazy"
+            allow="fullscreen; xr-spatial-tracking; gyroscope; accelerometer"
+            allowfullscreen
+            frameborder="0"
+          ></iframe>
+        </div>
 
-  <!-- Responsive wrapper -->
-  <div class="figure" style="position:relative; padding-top:56.25%; border-radius:12px; overflow:hidden; background:#0a1128; border:1px solid var(--border);">
-    <iframe
-      src="https://itch.io/embed/3906644"
-      title="VARIASI (Unity WebGL)"
-      loading="lazy"
-      allow="fullscreen; xr-spatial-tracking; gyroscope; accelerometer"
-      allowfullscreen
-      referrerpolicy="no-referrer-when-downgrade"
-      style="position:absolute; inset:0; width:100%; height:100%; border:0;">
-    </iframe>
-  </div>
+        <p class="small">
+          Oyun yüklenmezse doğrudan açın:
+          <a
+            href="https://jackphd.itch.io/variasi"
+            target="_blank"
+            rel="noopener"
+            >VARIASI (itch.io)</a
+          >.
+        </p>
+      </section>
 
-  <p class="small">
-    Jika permainan tidak tampil, buka langsung:
-    <a href="https://jackphd.itch.io/variasi" target="_blank" rel="noopener">VARIASI by JackPhD</a>.
-  </p>
-</div>
+      <style>
+        .game-container {
+          position: relative;
+          padding-bottom: 56.25%;
+          height: 0;
+          overflow: hidden;
+          border-radius: 12px;
+          box-shadow: 0 0 15px rgba(0, 0, 0, 0.45);
+          margin: 16px auto;
+          max-width: 1000px;
+        }
+        .game-container iframe {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          border: 0;
+        }
+      </style>
 
-
-<script src="js/sim.js"></script>
-
+      <script src="js/sim.js"></script>
     </main>
-    <footer class="container"><p class="small">© 2025 SAMOSA — Heat &amp; Temperature</p></footer>
+    <footer class="container">
+      <p class="small">© 2025 SAMOSA — Heat &amp; Temperature</p>
+    </footer>
     <script src="js/script.js"></script>
+    <script>
+      // Tentukan root GitHub Pages secara dinamis (mis. /SAMOSA-Heat-Temperature/)
+      (function () {
+        const parts = location.pathname.split("/"); // ["", "repo", "SeMOIS-Ind", "index.html"]
+        const repo = parts[1] || "";
+        window.SAMOSA_ROOT = repo ? `/${repo}/` : `/`;
+      })();
+
+      // Pindah bahasa aman dari folder mana pun
+      function samosaGoLang(langFolder) {
+        location.href = `${window.SAMOSA_ROOT}${langFolder}/index.html`;
+      }
+
+      // Jika ada <select class="lang"> maka pasang handler + sync opsi terpilih
+      (function attachLangHandler() {
+        const sel = document.querySelector("select.lang");
+        if (!sel) return;
+        if (!sel.onchange)
+          sel.setAttribute("onchange", "samosaGoLang(this.value)");
+        const cur = (location.pathname.split("/")[2] || "").toLowerCase();
+        for (const opt of sel.options) {
+          if ((opt.value || "").toLowerCase() === cur) {
+            opt.selected = true;
+            break;
+          }
+        }
+      })();
+    </script>
   </body>
 </html>

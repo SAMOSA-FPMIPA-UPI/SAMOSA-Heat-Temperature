@@ -1,58 +1,152 @@
 <!DOCTYPE html>
 <html lang="id">
   <head>
-    <meta charset="utf-8"/>
-    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>SAMOSA • Kalor & Suhu</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer"/>
-    <link rel="stylesheet" href="css/style.css"/>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
-    
-<div class="navbar">
-  <div class="row">
-    <div class="navbar-logo">SAMOSA</div>
-    <div class="navbar-nav"><a href="index.html">Beranda</a><a href="concepts.html">Konsep</a><a href="simulations.html">Simulasi</a><a href="activities.html">Aktivitas</a><a href="worksheet.html">Lembar Kerja</a><a href="quiz.html">Kuis</a><a href="references.html">Referensi</a><a href="about.html">Tentang</a></div>
-    <div class="flex">
-      <select class="lang" aria-label="Language"><option value="SAMOSA-Ind" selected>Indonesia</option><option value="SAMOSA-Eng" >English</option><option value="SAMOSA-Tr" >Türkçe</option></select>
-      <i id="menu" class="fa-solid fa-bars" style="font-size:22px;margin-left:10px"></i>
+    <div class="navbar">
+      <div class="row">
+        <div class="navbar-logo">SAMOSA</div>
+        <div class="navbar-nav">
+          <a href="index.html">Beranda</a><a href="concepts.html">Konsep</a
+          ><a href="simulations.html">Simulasi</a
+          ><a href="activities.html">Aktivitas</a
+          ><a href="worksheet.html">Lembar Kerja</a><a href="quiz.html">Kuis</a
+          ><a href="references.html">Referensi</a
+          ><a href="about.html">Tentang</a>
+        </div>
+        <div class="flex">
+          <select class="lang" aria-label="Language">
+            <option value="SeMOIS-Ind" selected>Indonesia</option>
+            <option value="SeMOIS-Eng">English</option>
+            <option value="SeMOIS-Tr">Türkçe</option>
+          </select>
+          <i
+            id="menu"
+            class="fa-solid fa-bars"
+            style="font-size: 22px; margin-left: 10px"
+          ></i>
+        </div>
+      </div>
     </div>
-  </div>
-</div>
 
     <main class="container">
-<h1>Kuis</h1>
-<div class="card">
-  <ol id="quiz">
-    <li data-answer="B">Kalor adalah...
-      <ol type="A"><li>Derajat panas</li><li>Energi yang berpindah karena beda suhu</li><li>Jumlah partikel</li><li>Sama dengan suhu</li></ol>
-    </li>
-    <li data-answer="C">Saat es melebur pada 0°C...
-      <ol type="A"><li>Suhu naik</li><li>Suhu turun</li><li>Suhu tetap</li><li>Tidak menentu</li></ol>
-    </li>
-    <li data-answer="A">Persamaan pemuaian linear...
-      <ol type="A"><li>ΔL=αL₀ΔT</li><li>ΔL=L₀/(αΔT)</li><li>ΔL=αΔT/L₀</li><li>L=α/(L₀ΔT)</li></ol>
-    </li>
-    <li data-answer="D">Dalam sistem terisolasi (Asas Black)...
-      <ol type="A"><li>ΣQ=Q_masuk</li><li>ΣQ=Q_keluar</li><li>ΣQ≠0</li><li>ΣQ_masuk + ΣQ_keluar = 0</li></ol>
-    </li>
-    <li data-answer="B">Pada kurva pemanasan, bagian datar menunjukkan...
-      <ol type="A"><li>Suhu naik cepat</li><li>Perubahan wujud (energi laten)</li><li>Pendinginan</li><li>Tidak ada perpindahan energi</li></ol>
-    </li>
-    <li data-answer="C">q pada komposit seri meningkat jika...
-      <ol type="A"><li>k kecil dan L besar</li><li>ΣR besar</li><li>ΣR kecil</li><li>ΔT kecil</li></ol>
-    </li>
-  </ol>
-  <button class="button" onclick="gradeQuiz()">Periksa</button>
-  <p id="quiz_out" class="small"></p>
-</div>
-<script>
-function gradeQuiz(){const items=[...document.querySelectorAll('#quiz>li')];let s=0;
-items.forEach((li,i)=>{const a=(prompt('Jawaban #'+(i+1)+' (A/B/C/D):')||'').trim().toUpperCase(); if(a===li.dataset.answer) s++;});
-document.getElementById('quiz_out').textContent='Skor: '+s+' / '+items.length;}
-</script>
-</main>
-    <footer class="container"><p class="small">© 2025 SAMOSA — Heat &amp; Temperature</p></footer>
+      <h1>Kuis</h1>
+      <div class="card">
+        <ol id="quiz">
+          <li data-answer="B">
+            Kalor adalah...
+            <ol type="A">
+              <li>Derajat panas</li>
+              <li>Energi yang berpindah karena beda suhu</li>
+              <li>Jumlah partikel</li>
+              <li>Sama dengan suhu</li>
+            </ol>
+          </li>
+          <li data-answer="C">
+            Saat es melebur pada 0°C...
+            <ol type="A">
+              <li>Suhu naik</li>
+              <li>Suhu turun</li>
+              <li>Suhu tetap</li>
+              <li>Tidak menentu</li>
+            </ol>
+          </li>
+          <li data-answer="A">
+            Persamaan pemuaian linear...
+            <ol type="A">
+              <li>ΔL=αL₀ΔT</li>
+              <li>ΔL=L₀/(αΔT)</li>
+              <li>ΔL=αΔT/L₀</li>
+              <li>L=α/(L₀ΔT)</li>
+            </ol>
+          </li>
+          <li data-answer="D">
+            Dalam sistem terisolasi (Asas Black)...
+            <ol type="A">
+              <li>ΣQ=Q_masuk</li>
+              <li>ΣQ=Q_keluar</li>
+              <li>ΣQ≠0</li>
+              <li>ΣQ_masuk + ΣQ_keluar = 0</li>
+            </ol>
+          </li>
+          <li data-answer="B">
+            Pada kurva pemanasan, bagian datar menunjukkan...
+            <ol type="A">
+              <li>Suhu naik cepat</li>
+              <li>Perubahan wujud (energi laten)</li>
+              <li>Pendinginan</li>
+              <li>Tidak ada perpindahan energi</li>
+            </ol>
+          </li>
+          <li data-answer="C">
+            q pada komposit seri meningkat jika...
+            <ol type="A">
+              <li>k kecil dan L besar</li>
+              <li>ΣR besar</li>
+              <li>ΣR kecil</li>
+              <li>ΔT kecil</li>
+            </ol>
+          </li>
+        </ol>
+        <button class="button" onclick="gradeQuiz()">Periksa</button>
+        <p id="quiz_out" class="small"></p>
+      </div>
+      <script>
+        function gradeQuiz() {
+          const items = [...document.querySelectorAll("#quiz>li")];
+          let s = 0;
+          items.forEach((li, i) => {
+            const a = (prompt("Jawaban #" + (i + 1) + " (A/B/C/D):") || "")
+              .trim()
+              .toUpperCase();
+            if (a === li.dataset.answer) s++;
+          });
+          document.getElementById("quiz_out").textContent =
+            "Skor: " + s + " / " + items.length;
+        }
+      </script>
+    </main>
+    <footer class="container">
+      <p class="small">© 2025 SAMOSA — Heat &amp; Temperature</p>
+    </footer>
     <script src="js/script.js"></script>
+    <script>
+      // Tentukan root GitHub Pages secara dinamis (mis. /SAMOSA-Heat-Temperature/)
+      (function () {
+        const parts = location.pathname.split("/"); // ["", "repo", "SeMOIS-Ind", "index.html"]
+        const repo = parts[1] || "";
+        window.SAMOSA_ROOT = repo ? `/${repo}/` : `/`;
+      })();
+
+      // Pindah bahasa aman dari folder mana pun
+      function samosaGoLang(langFolder) {
+        location.href = `${window.SAMOSA_ROOT}${langFolder}/index.html`;
+      }
+
+      // Jika ada <select class="lang"> maka pasang handler + sync opsi terpilih
+      (function attachLangHandler() {
+        const sel = document.querySelector("select.lang");
+        if (!sel) return;
+        if (!sel.onchange)
+          sel.setAttribute("onchange", "samosaGoLang(this.value)");
+        const cur = (location.pathname.split("/")[2] || "").toLowerCase();
+        for (const opt of sel.options) {
+          if ((opt.value || "").toLowerCase() === cur) {
+            opt.selected = true;
+            break;
+          }
+        }
+      })();
+    </script>
   </body>
 </html>
