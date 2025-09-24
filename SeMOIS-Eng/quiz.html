@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>SAMOSA • Heat & Temperature</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer"/>
+    <link rel="stylesheet" href="css/style.css"/>
+  </head>
+  <body>
+    
+<div class="navbar">
+  <div class="row">
+    <div class="navbar-logo">SAMOSA</div>
+    <div class="navbar-nav"><a href="index.html">Home</a><a href="concepts.html">Concepts</a><a href="simulations.html">Simulations</a><a href="activities.html">Activities</a><a href="worksheet.html">Worksheet</a><a href="quiz.html">Quiz</a><a href="references.html">References</a><a href="about.html">About</a></div>
+    <div class="flex">
+      <select class="lang" aria-label="Language"><option value="SAMOSA-Ind" >Indonesia</option><option value="SAMOSA-Eng" selected>English</option><option value="SAMOSA-Tr" >Türkçe</option></select>
+      <i id="menu" class="fa-solid fa-bars" style="font-size:22px;margin-left:10px"></i>
+    </div>
+  </div>
+</div>
+
+    <main class="container">
+<h1>Quiz</h1>
+<div class="card">
+  <ol id="quiz">
+    <li data-answer="B">Heat is...
+      <ol type="A"><li>Degree of hotness</li><li>Energy transferred due to temperature difference</li><li>Number of particles</li><li>Same as temperature</li></ol>
+    </li>
+    <li data-answer="C">During melting at 0°C...
+      <ol type="A"><li>Temperature rises</li><li>Temperature drops</li><li>Temperature remains constant</li><li>Undefined</li></ol>
+    </li>
+    <li data-answer="A">Linear expansion equation...
+      <ol type="A"><li>ΔL=αL₀ΔT</li><li>ΔL=L₀/(αΔT)</li><li>ΔL=αΔT/L₀</li><li>L=α/(L₀ΔT)</li></ol>
+    </li>
+    <li data-answer="D">In an isolated system (Black’s Principle)...
+      <ol type="A"><li>ΣQ=Q_in</li><li>ΣQ=Q_out</li><li>ΣQ≠0</li><li>ΣQ_in + ΣQ_out = 0</li></ol>
+    </li>
+    <li data-answer="B">The flat segment of a heating curve indicates...
+      <ol type="A"><li>Rapid temperature rise</li><li>Phase change (latent heat)</li><li>Cooling</li><li>No energy transfer</li></ol>
+    </li>
+    <li data-answer="C">In a series composite, heat flux q increases when...
+      <ol type="A"><li>k is small and L is large</li><li>ΣR is large</li><li>ΣR is small</li><li>ΔT is small</li></ol>
+    </li>
+  </ol>
+  <button class="button" onclick="gradeQuiz()">Check</button>
+  <p id="quiz_out" class="small"></p>
+</div>
+<script>
+function gradeQuiz(){const items=[...document.querySelectorAll('#quiz>li')];let s=0;
+items.forEach((li,i)=>{const a=(prompt('Answer #'+(i+1)+' (A/B/C/D):')||'').trim().toUpperCase(); if(a===li.dataset.answer) s++;});
+document.getElementById('quiz_out').textContent='Score: '+s+' / '+items.length;}
+</script>
+</main>
+    <footer class="container"><p class="small">© 2025 SAMOSA — Heat &amp; Temperature</p></footer>
+    <script src="js/script.js"></script>
+  </body>
+</html>

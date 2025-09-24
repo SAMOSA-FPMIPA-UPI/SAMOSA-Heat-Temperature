@@ -1,0 +1,13 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260">
+  <rect width="640" height="260" rx="16" fill="#0d1330"/>
+  <g stroke="#325" stroke-width="2">
+    <path d="M60 20V220H620" fill="none"/>
+  </g>
+  <polyline points="60,200 180,150 300,150 420,80 540,80 620,40"
+    fill="none" stroke="#7dd3fc" stroke-width="4"/>
+  <text x="70" y="35" fill="#9fb0d1" font-family="ui-monospace" font-size="12">T(°C)</text>
+  <text x="600" y="235" fill="#9fb0d1" font-family="ui-monospace" font-size="12">waktu/energi</text>
+  <text x="210" y="170" fill="#a5b4fc" font-size="12">melebur</text>
+  <text x="450" y="100" fill="#a5b4fc" font-size="12">mendidih</text>
+</svg>

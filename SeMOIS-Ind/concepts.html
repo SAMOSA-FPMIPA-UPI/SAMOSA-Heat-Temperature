@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>SAMOSA • Kalor & Suhu</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer"/>
+    <link rel="stylesheet" href="css/style.css"/>
+  </head>
+  <body>
+    
+<div class="navbar">
+  <div class="row">
+    <div class="navbar-logo">SAMOSA</div>
+    <div class="navbar-nav"><a href="index.html">Beranda</a><a href="concepts.html">Konsep</a><a href="simulations.html">Simulasi</a><a href="activities.html">Aktivitas</a><a href="worksheet.html">Lembar Kerja</a><a href="quiz.html">Kuis</a><a href="references.html">Referensi</a><a href="about.html">Tentang</a></div>
+    <div class="flex">
+      <select class="lang" aria-label="Language"><option value="SAMOSA-Ind" selected>Indonesia</option><option value="SAMOSA-Eng" >English</option><option value="SAMOSA-Tr" >Türkçe</option></select>
+      <i id="menu" class="fa-solid fa-bars" style="font-size:22px;margin-left:10px"></i>
+    </div>
+  </div>
+</div>
+
+    <main class="container">
+<h1>Konsep Utama: Kalor &amp; Suhu</h1>
+<div class="card">
+  <h2>1) Kalor vs Suhu</h2>
+  <p><b>Kalor</b> adalah energi yang berpindah karena perbedaan suhu (Joule). <b>Suhu</b> menyatakan tingkat panas/dingin (°C/K) dan berkaitan dengan energi kinetik rata‑rata partikel.</p>
+  <div class="grid cols-2">
+    <div>
+      <ul>
+        <li><b>Kalor jenis (c)</b> — energi untuk menaikkan suhu 1 kg zat sebesar 1°C.</li>
+        <li><b>Kapasitas kalor (C = m·c)</b> — energi untuk menaikkan suhu suatu <i>benda</i> sebesar 1°C.</li>
+        <li>Dua benda bisa bersuhu sama tetapi energinya berbeda (massa &amp; c berbeda).</li>
+      </ul>
+    </div>
+    <div class="figure"><img src="img/therm.svg" alt="Termometer"/><p class="caption">Suhu diukur dengan termometer; kalor adalah energi yang berpindah.</p></div>
+  </div>
+
+  <h2>2) Skala Suhu</h2>
+  <table class="table">
+    <tr><th>Skala</th><th>Relasi</th><th>Contoh</th></tr>
+    <tr><td>Celsius</td><td>T(K)=T(°C)+273,15</td><td>Suhu ruang ~25°C</td></tr>
+    <tr><td>Kelvin</td><td>T(°C)=T(K)−273,15</td><td>Nol mutlak 0 K</td></tr>
+    <tr><td>Fahrenheit</td><td>T(°F)=9/5·T(°C)+32</td><td>Beku air 32°F</td></tr>
+  </table>
+
+  <h2>3) Kalorimetri (Asas Black)</h2>
+  <p>Pada sistem terisolasi: <code>ΣQ_masuk + ΣQ_keluar = 0</code>, dengan <code>Q = m·c·ΔT</code>.</p>
+  <div class="figure"><img src="img/heating-curve.svg" alt="Kurva pemanasan"/><p class="caption">Kurva pemanasan: bagian datar menandakan energi laten.</p></div>
+  <div class="notice"><b>Miskonsepsi:</b> “Kalor = Suhu.” <b>Klarifikasi:</b> kalor = energi berpindah; suhu = derajat panas.</div>
+
+  <h2>4) Perubahan Wujud</h2>
+  <p>Energi laten: <code>Q = m·L</code> saat melebur/mendidih, suhu tetap. Pada kurva pemanasan tampak segmen datar.</p>
+
+  <h2>5) Pemuaian</h2>
+  <p>Pemuaian linear: <code>ΔL = α·L₀·ΔT</code>. Untuk area/volume gunakan koefisien areal/volumetrik.</p>
+  <table class="table">
+    <tr><th>Bahan</th><th>α (×10⁻⁶ /°C)</th></tr>
+    <tr><td>Aluminium</td><td>23</td></tr>
+    <tr><td>Baja</td><td>12</td></tr>
+    <tr><td>Kuningan</td><td>19</td></tr>
+  </table>
+
+  <h2>6) Perpindahan Kalor</h2>
+  <div class="grid cols-2">
+    <ul>
+      <li><b>Konduksi</b> (padat): <code>Ė = k·A·ΔT/L</code></li>
+      <li><b>Konveksi</b> (fluida): bergantung pada aliran fluida.</li>
+      <li><b>Radiasi</b> (tanpa medium): <code>P = εσAT^4</code></li>
+    </ul>
+    <div class="figure"><img src="img/conduction.svg" alt="Gradien konduksi"/></div>
+  </div>
+  <p>Komposit seri: <code>R_i = L_i/(k_i A)</code>; <code>q = (T_h−T_c)/ΣR_i</code>. Lihat simulasi “Konduksi 2/4 bahan”.</p>
+</div>
+</main>
+    <footer class="container"><p class="small">© 2025 SAMOSA — Heat &amp; Temperature</p></footer>
+    <script src="js/script.js"></script>
+  </body>
+</html>

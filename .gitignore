@@ -1,0 +1,25 @@
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Build junk
+node_modules/
+dist/
+*.log
+
+# Unity/Gradle (ignore if you ever put Unity project here)
+[Ll]ibrary/
+[Tt]emp/
+[Bb]uilds?/
+[Bb]uild/
+obj/
+.gradle/
+*.csproj
+*.sln
+*.user
+
+# Keep Unity WebGL builds for website
+!SeMOIS-*/unitybuild/**
+SeMOIS-*/unitybuild/
