@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>SAMOSA — Heat & Temperature</title>
+<style>
+  :root{
+    --bg:#070d1f; --panel:#0e1733; --panel2:#111c3d; --text:#eaf2ff; --muted:#9bb2ff;
+    --warm:#ff6a3d; --warm2:#ffb347; --cool:#49d6ff; --cool2:#3b82f6; --accent:#4dd0e1;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0; color:var(--text); font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Ubuntu,Arial,sans-serif;
+    background: radial-gradient(1400px 500px at -10% -10%, rgba(255,106,61,.18), transparent 60%),
+                radial-gradient(1200px 500px at 110% 110%, rgba(73,214,255,.18), transparent 60%),
+                var(--bg);
+    overflow-x:hidden;
+  }
+
+  /* Canvas background */
+  #field{position:fixed; inset:0; z-index:-1; filter:saturate(120%) contrast(105%);}
+
+  .wrap{
+    min-height:100%;
+    display:grid; place-items:center;
+    padding:72px 20px 40px;
+  }
+  .shell{
+    width:min(1100px,94vw);
+    display:grid; gap:22px;
+    grid-template-columns: 1.15fr .85fr;
+    align-items:center;
+  }
+  @media (max-width:900px){ .shell{grid-template-columns:1fr} }
+
+  .card{
+    background:linear-gradient(180deg, var(--panel), var(--panel2));
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:18px; padding:28px;
+    box-shadow:0 20px 50px rgba(0,0,0,.35);
+    position:relative; isolation:isolate;
+  }
+  .badge{
+    display:inline-block; padding:6px 12px; border-radius:999px;
+    background:linear-gradient(90deg,var(--warm2),var(--cool2));
+    color:#0b1024; font-weight:700; letter-spacing:.2px; font-size:.85rem;
+    animation:pulse 2.6s ease-in-out infinite;
+  }
+  @keyframes pulse{ 0%,100%{transform:scale(1); filter:brightness(1)}
+    50%{transform:scale(1.04); filter:brightness(1.15)} }
+
+  h1{
+    font-size:clamp(28px,4.2vw,46px); line-height:1.05; margin:.5rem 0 .6rem;
+    background:linear-gradient(90deg,var(--warm),var(--warm2),var(--cool),var(--cool2));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  p.lead{color:var(--muted); font-size:clamp(16px,2.2vw,18px); margin:0 0 18px}
+  .cta{display:flex; gap:12px; flex-wrap:wrap}
+  .btn{
+    appearance:none; border:0; cursor:pointer; font-weight:700;
+    padding:12px 16px; border-radius:12px; color:#08122b;
+    background:#fff; transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover{ transform:translateY(-2px); box-shadow:0 8px 20px rgba(0,0,0,.25) }
+  .btn.alt{ background:transparent; color:var(--accent);
+    border:1px solid rgba(77,208,225,.6) }
+
+  .langgrid{ display:grid; gap:14px;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); }
+  .lang{
+    background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.08);
+    border-radius:16px; padding:18px; text-decoration:none; color:var(--text);
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    transform:translateZ(0); transition:transform .18s ease, background .2s ease, border-color .2s;
+  }
+  .lang:hover{ transform:translateY(-6px) scale(1.02); background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.2)}
+  .chip{font-weight:800}
+  .flag{font-size:22px; opacity:.95}
+  .tiny{opacity:.75; font-size:.86rem; margin-top:8px}
+
+  footer{ text-align:center; margin:26px 0 8px; opacity:.7; font-size:.9rem}
+
+  /* Decorative thermometer/snowflake */
+  .art{
+    aspect-ratio:1/1; width:min(520px,86vw); margin:auto;
+    background:
+      radial-gradient(60% 60% at 30% 30%, rgba(255,106,61,.22), transparent 60%),
+      radial-gradient(50% 50% at 70% 70%, rgba(73,214,255,.22), transparent 60%),
+      conic-gradient(from 200deg at 54% 48%, rgba(255,106,61,.6), transparent 25%),
+      conic-gradient(from 20deg at 46% 52%, rgba(73,214,255,.6), transparent 25%);
+    border-radius:24px; border:1px solid rgba(255,255,255,.08);
+    box-shadow:0 18px 40px rgba(0,0,0,.35); position:relative; overflow:hidden;
+  }
+  .art::before,.art::after{
+    content:""; position:absolute; inset:auto;
+    border-radius:50%;
+    filter:blur(14px);
+  }
+  .art::before{ width:210px;height:210px; left:12%; top:16%; background:radial-gradient(var(--warm),transparent 70%)}
+  .art::after{ width:230px;height:230px; right:10%; bottom:12%; background:radial-gradient(var(--cool),transparent 70%)}
+</style>
+</head>
+<body>
+<canvas id="field" aria-hidden="true"></canvas>
+
+<div class="wrap">
+  <div class="shell">
+    <section class="card">
+      <span class="badge">SAMOSA • Heat &amp; Temperature</span>
+      <h1>Belajar Seru, Interaktif, dan Imersif</h1>
+      <p class="lead">
+        Science Augmented Module for Online Student Activities — konsep yang jelas, simulasi interaktif, dan AR/VR
+        untuk mendorong rasa ingin tahu &amp; pemahaman konseptual yang mendalam.
+      </p>
+      <div class="cta">
+        <a class="btn" href="SeMOIS-Ind/index.html">Mulai (Bahasa Indonesia)</a>
+        <a class="btn alt" href="#choose">Pilih Bahasa</a>
+      </div>
+      <p class="tiny">Tip: gerakkan kursor—latar bereaksi seperti “arus panas–dingin”. Klik kartu bahasa untuk konfeti 🎉</p>
+    </section>
+
+    <aside class="art" role="img" aria-label="Warm flame and cool snowflake abstract illustration"></aside>
+  </div>
+
+  <div class="card" id="choose" style="margin-top:18px; width:min(1100px,94vw)">
+    <h2 style="margin:0 0 12px">Pilih Bahasa</h2>
+    <div class="langgrid">
+      <a class="lang" data-confetti href="SeMOIS-Ind/index.html"><span class="chip">🇮🇩 Indonesia</span><span class="flag">❄️🔥</span></a>
+      <a class="lang" data-confetti href="SeMOIS-Eng/index.html"><span class="chip">🇬🇧 English</span><span class="flag">🔥❄️</span></a>
+      <a class="lang" data-confetti href="SeMOIS-Tr/index.html"><span class="chip">🇹🇷 Türkçe</span><span class="flag">❄️🔥</span></a>
+    </div>
+  </div>
+
+  <footer>© 2025 SAMOSA — Heat &amp; Temperature</footer>
+</div>
+
+<script>
+/* ===== Animated heat–cool particle field (no libs) ===== */
+(() => {
+  const c = document.getElementById('field');
+  const ctx = c.getContext('2d');
+  let w, h, dpr = Math.max(1, window.devicePixelRatio||1);
+  let mouse = {x:0, y:0, vx:0, vy:0, t:0};
+  let pts = [];
+  const N = 120;     // particle count
+  const SWIRL = 0.035, DRAG = 0.96, PUSH = 12000;
+
+  function resize(){
+    w = c.width  = Math.floor(innerWidth * dpr);
+    h = c.height = Math.floor(innerHeight* dpr);
+    c.style.width = innerWidth + "px";
+    c.style.height= innerHeight+ "px";
+  }
+  window.addEventListener('resize', resize, {passive:true}); resize();
+
+  function rand(a,b){ return a + Math.random()*(b-a) }
+  function resetParticle(p,i){
+    p.x = rand(0,w); p.y = rand(0,h);
+    p.vx = rand(-.2,.2); p.vy = rand(-.2,.2);
+    p.warm = (i%2===0); // alternate warm/cool
+    p.size = rand(1.2, 2.2)*dpr;
+  }
+
+  for(let i=0;i<N;i++){ pts[i] = {}; resetParticle(pts[i],i) }
+
+  window.addEventListener('mousemove', e=>{
+    const px = mouse.x, py = mouse.y;
+    const x = e.clientX * dpr, y = e.clientY * dpr;
+    mouse.vx = x - px; mouse.vy = y - py;
+    mouse.x = x; mouse.y = y; mouse.t = performance.now();
+  }, {passive:true});
+
+  function step(){
+    ctx.clearRect(0,0,w,h);
+    // gradient background glow
+    const g = ctx.createRadialGradient(mouse.x, mouse.y, 10, mouse.x, mouse.y, 400*dpr);
+    g.addColorStop(0, 'rgba(255,106,61,.12)');
+    g.addColorStop(1, 'rgba(73,214,255,.07)');
+    ctx.fillStyle = g; ctx.fillRect(0,0,w,h);
+
+    for(const p of pts){
+      // swirl field around mouse
+      const dx = p.x - mouse.x, dy = p.y - mouse.y;
+      const r2 = dx*dx + dy*dy + 0.0001;
+      const swirl = SWIRL / Math.max(1, r2/(180*dpr*180*dpr));
+      // perpendicular component for swirl
+      p.vx += -dy * swirl; p.vy += dx * swirl;
+      // gentle push away from cursor
+      const f = PUSH / r2;
+      p.vx += dx * f * 0.00002; p.vy += dy
